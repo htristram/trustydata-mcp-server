@@ -1,7 +1,7 @@
 {
   "identifier": "htristram-trustydata-mcp-server",
   "name": "TrustyData",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "description": "Official French open data for AI assistants: verify and geocode addresses (BAN), look up French companies (SIRENE, INPI), compute routes and catchment-area statistics (INSEE), check whether an e-mail address can receive mail, and whether a phone number fits its country's numbering plan.",
   "author": "TrustyData",
   "authorUrl": "https://trustydata.fr",
