@@ -68,7 +68,7 @@ def test_le_garde_attrape_un_mot_interdit_sur_le_telephone():
 def test_description_du_registre_sous_cent_caracteres():
     d = json.loads((RACINE / "server.json").read_text(encoding="utf-8"))
     assert len(d["description"]) < 100 and "phone" in d["description"].lower()
-    assert d["version"] == "1.9.0"
+    assert d["version"] == "1.10.0"
 
 
 def test_le_readme_liste_verify_phone_au_plan_starter():

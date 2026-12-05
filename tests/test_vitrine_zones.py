@@ -21,8 +21,9 @@ def test_le_readme_dit_le_detail_a_la_demande():
               if l.startswith("| `zone_stats`") or l.startswith("| `zone_compare`")]
     assert len(lignes) == 2
     assert all("on request" in l or "you name" in l for l in lignes)
+    assert all("outline" in l and "map" in l for l in lignes)
 
 
-def test_version_1_9_0():
+def test_version_1_10_0():
     for nom in ("server.json", "lhm.plugin.json"):
-        assert json.loads((RACINE / nom).read_text())["version"] == "1.9.0", nom
+        assert json.loads((RACINE / nom).read_text())["version"] == "1.10.0", nom
