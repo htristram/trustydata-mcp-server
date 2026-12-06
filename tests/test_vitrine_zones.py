@@ -24,6 +24,15 @@ def test_le_readme_dit_le_detail_a_la_demande():
     assert all("outline" in l and "map" in l for l in lignes)
 
 
-def test_version_1_10_0():
+def test_version_1_11_0():
     for nom in ("server.json", "lhm.plugin.json"):
-        assert json.loads((RACINE / nom).read_text())["version"] == "1.10.0", nom
+        assert json.loads((RACINE / nom).read_text())["version"] == "1.11.0", nom
+
+
+def test_la_carte_interactive_est_annoncee():
+    """1.11.0 : la zone s'affiche sur une carte dans Claude et ChatGPT (MCP Apps)."""
+    for nom in ("README.md", "submissions/smithery.md"):
+        lignes = [l for l in (RACINE / nom).read_text().splitlines()
+                  if l.startswith("| `zone_stats`") or l.startswith("| `zone_compare`")]
+        assert len(lignes) == 2, nom
+        assert all("interactive map in Claude and ChatGPT" in l for l in lignes), nom
